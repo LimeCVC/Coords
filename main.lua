@@ -17,6 +17,17 @@ textLabel.TextSize = 16
 textLabel.Font = Enum.Font.SourceSansBold
 textLabel.Parent = screenGui
 
+-- Создание кнопки-крестика для закрытия
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30) -- Размер кнопки
+closeButton.Position = UDim2.new(1, -35, 0, 10) -- Позиция внутри textLabel (справа вверху)
+closeButton.BackgroundColor3 = Color3.fromRGB(150, 0, 0) -- Красный фон
+closeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeButton.Text = "X"
+closeButton.TextSize = 14
+closeButton.Font = Enum.Font.SourceSansBold
+closeButton.Parent = textLabel
+
 task.spawn(function()
     while task.wait(0.1) do -- Быстрое обновление для точности при ходьбе
         if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
